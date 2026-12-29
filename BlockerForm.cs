@@ -37,7 +37,9 @@ sealed class BlockerForm : Form
         TopMost = true;
         AutoScaleMode = AutoScaleMode.None; // sizing is done by hand from DeviceDpi
         BackColor = Color.FromArgb(32, 32, 32);
-        Opacity = 0.75;
+        // Opaque: when translucent, the covered close button's red hover state and X glyph
+        // bleed through and make it look like the button is still live.
+        Opacity = 1.0;
         DoubleBuffered = true;
 
         // Screen rotation and resolution changes.
@@ -132,17 +134,19 @@ sealed class BlockerForm : Form
             return;
         _lastScreenBounds = screen;
 
-        // Square, in logical (100% scale) pixels. Windows 11 caption buttons are ~46 wide,
-        // so staying at or under that keeps the maximize button next door uncovered.
-        int side = _size switch
+        // Logical (100% scale) pixels. Caption close buttons are 46 wide; 47 adds a hair of
+        // margin without visibly touching the maximize button. Height is what varies:
+        // plain title bars are ~32-36 tall, browser tab strips ~44 (66px at 150% on a Surface).
+        int w = 47;
+        int h = _size switch
         {
             BlockerSize.Small => 36,
-            BlockerSize.Large => 46,
-            _ => 42,
+            BlockerSize.Large => 54,
+            _ => 46,
         };
         float scale = DeviceDpi / 96f;
-        int pw = (int)Math.Round(side * scale);
-        int ph = pw;
+        int pw = (int)Math.Ceiling(w * scale);
+        int ph = (int)Math.Ceiling(h * scale);
 
         Bounds = new Rectangle(screen.Right - pw, screen.Top, pw, ph);
         Invalidate();
