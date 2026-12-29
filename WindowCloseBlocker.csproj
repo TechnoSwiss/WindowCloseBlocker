@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>WindowCloseBlocker</AssemblyName>
+    <RootNamespace>WindowCloseBlocker</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Window Close Blocker</Product>
+  </PropertyGroup>
+
+</Project>
