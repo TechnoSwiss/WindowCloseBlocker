@@ -132,17 +132,17 @@ sealed class BlockerForm : Form
             return;
         _lastScreenBounds = screen;
 
-        // Logical (100% scale) sizes. Windows 11 caption buttons are ~46x32; browsers'
-        // close buttons sit a little taller, so the default leaves some margin.
-        var (w, h) = _size switch
+        // Square, in logical (100% scale) pixels. Windows 11 caption buttons are ~46 wide,
+        // so staying at or under that keeps the maximize button next door uncovered.
+        int side = _size switch
         {
-            BlockerSize.Small => (48, 34),
-            BlockerSize.Large => (80, 56),
-            _ => (62, 44),
+            BlockerSize.Small => 36,
+            BlockerSize.Large => 46,
+            _ => 42,
         };
         float scale = DeviceDpi / 96f;
-        int pw = (int)Math.Round(w * scale);
-        int ph = (int)Math.Round(h * scale);
+        int pw = (int)Math.Round(side * scale);
+        int ph = pw;
 
         Bounds = new Rectangle(screen.Right - pw, screen.Top, pw, ph);
         Invalidate();
